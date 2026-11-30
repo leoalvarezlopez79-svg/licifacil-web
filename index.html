@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiciFácil · Licitar en SECOP II sin perderse en el pliego</title>
+<meta name="description" content="LiciFácil encuentra los procesos de SECOP II que te sirven, revisa el pliego, arma tu oferta y vigila plazos y subsanaciones. Creado en Pereira por Leonardo Álvarez López, arquitecto.">
+<meta property="og:title" content="LiciFácil">
+<meta property="og:description" content="Licitar en SECOP II sin perderse en el pliego.">
+<meta property="og:image" content="final.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='18 8 59 84'%3E%3Crect x='20' y='18' width='22' height='22' fill='%23F2F0FA'/%3E%3Crect x='20' y='43' width='22' height='22' fill='%23F2F0FA'/%3E%3Crect x='20' y='68' width='22' height='22' fill='%23F2F0FA'/%3E%3Crect x='45' y='68' width='22' height='22' fill='%237C66FF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plano:#0D1428;      /* azul del video */
+  --papel:#F3F4F8;      /* papel de planos, frío */
+  --grafito:#1C2133;    /* texto */
+  --linea:#CDD3E1;      /* retícula */
+  --violeta:#7C66FF;    /* cubo de la marca */
+  --violeta-osc:#5445AD;
+  --violeta-claro:#A294FF;
+  --luz:#F1C878;        /* luz cálida del final del video */
+  --gris:#5A6075;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 1.25rem/1.6 "Public Sans",system-ui,sans-serif;color:var(--grafito);background:var(--papel);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+ .sc{hyphens:none;white-space:nowrap}
+:focus-visible{outline:3px solid var(--luz);outline-offset:3px}
+
+/* ---------- Entrada ---------- */
+.entrada{position:relative;height:100vh;height:100svh;min-height:560px;background:var(--plano);overflow:hidden;color:#F2F0FA}
+.entrada video,.entrada .cuadro-final{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.entrada .cuadro-final{opacity:0;transition:opacity .4s}
+.entrada.terminada .cuadro-final{opacity:1}
+.velo{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,20,40,0) 45%,rgba(13,20,40,.55) 100%);pointer-events:none}
+
+.portada{position:absolute;inset:0;z-index:3;transition:opacity .5s;cursor:pointer}
+.portada.fuera{opacity:0;pointer-events:none}
+.portada .pa,.portada .pb{display:none}
+.portada[data-v="a"] .pa{display:grid}
+.portada[data-v="b"] .pb{display:grid}
+.portada[data-v="c"]{display:none}
+.btn-entrar{font:600 1.35rem/1 "Public Sans",sans-serif;color:#fff;background:var(--violeta);border:0;border-radius:4px;padding:1.2rem 2.6rem;cursor:pointer;display:inline-flex;align-items:center;gap:.85rem}
+.btn-entrar:hover{background:var(--violeta-osc)}
+.btn-entrar svg{width:1.15em;height:1.15em}
+.creado{display:grid;gap:.6rem;justify-items:start}
+.creado span{font:500 1rem/1 "Public Sans",sans-serif;color:#AEB4C8}
+.creado img{display:block;height:auto}
+
+/* A: plano */
+.pa{position:absolute;inset:0;background:var(--plano) url(poster.jpg) center/cover;place-items:center}
+.pa-centro{display:grid;justify-items:center;gap:2.8rem;margin-top:-6vh}
+.pa .marca{font-size:clamp(3.4rem,9vw,8rem)}
+.pa .creado{position:absolute;left:clamp(1.4rem,4vw,3.4rem);bottom:clamp(1.4rem,4vh,2.6rem)}
+.pa .creado img{width:clamp(200px,22vw,320px)}
+
+/* B: bicolor */
+.pb{position:absolute;inset:0;grid-template-rows:57fr 43fr}
+.pb-papel{background:var(--papel);background-image:linear-gradient(var(--linea) 1px,transparent 1px),linear-gradient(90deg,var(--linea) 1px,transparent 1px);background-size:48px 48px;position:relative;display:grid;align-content:space-between;padding:clamp(1.4rem,4vh,2.6rem) clamp(1.4rem,6vw,6rem) clamp(1.8rem,5vh,3.4rem)}
+.pb-papel::before{content:"";position:absolute;inset:0;background:rgba(243,244,248,.82)}
+.pb-papel > *{position:relative}
+.pb-papel img{width:clamp(200px,20vw,300px);height:auto}
+.pb-papel h1{font:700 clamp(2.4rem,5.6vw,5rem)/1.05 Poppins,sans-serif;color:var(--plano);max-width:15em;letter-spacing:-.01em}
+.pb-bloque{background:var(--plano);display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;padding:0 clamp(1.4rem,6vw,6rem)}
+.pb-bloque .marca{font-size:clamp(2.8rem,7vw,6.4rem)}
+
+/* C: sin portada, botón de sonido */
+.sonar{position:absolute;left:clamp(1.2rem,3vw,2rem);bottom:clamp(1.2rem,3vh,2rem);z-index:2;width:3.4rem;height:3.4rem;border-radius:4px;border:1px solid rgba(242,240,250,.5);background:rgba(13,20,40,.35);color:#F2F0FA;cursor:pointer;display:none;place-items:center}
+.sonar svg{width:1.6rem;height:1.6rem}
+.sonar.on .x{display:none}
+.entrada.modo-c .sonar{display:grid}
+.entrada.modo-c.terminada .sonar{display:none}
+
+.titulo{position:absolute;left:0;right:0;top:24%;transform:translateY(-50%);display:grid;justify-items:center;gap:1.1rem;z-index:2;pointer-events:none}
+.titulo .marca{opacity:0}
+.credito{display:flex;align-items:center;gap:.9rem;font:500 1.3rem/1.3 "Public Sans",sans-serif;color:#E6E7F0;opacity:0;letter-spacing:.01em;text-shadow:0 1px 8px rgba(13,20,40,.9)}
+.credito img{height:3.4rem;width:auto;filter:drop-shadow(0 1px 6px rgba(13,20,40,.8))}
+.bajar{position:absolute;left:50%;bottom:2.2rem;transform:translateX(-50%);z-index:2;font:600 1.05rem/1 "Public Sans",sans-serif;color:#F2F0FA;text-decoration:none;opacity:0;display:grid;justify-items:center;gap:.5rem;transition:opacity .6s}
+.bajar span.flecha{width:1.6rem;height:1.6rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-.4rem}
+.entrada.terminada .bajar{opacity:1}
+.saltar{position:absolute;right:1.4rem;top:1.2rem;z-index:2;background:none;border:1px solid rgba(242,240,250,.45);color:#F2F0FA;font:500 1rem/1 "Public Sans",sans-serif;padding:.6rem 1rem;border-radius:4px;cursor:pointer;opacity:0;transition:opacity .4s}
+.entrada.corriendo .saltar{opacity:1}
+.entrada.terminada .saltar{opacity:0;pointer-events:none}
+
+/* marca: L de cubos + palabra */
+.marca{display:flex;align-items:flex-end;gap:.15em;font:700 clamp(3.2rem,9vw,7.6rem)/1 Poppins,system-ui,sans-serif;letter-spacing:.08em;color:#F2F0FA}
+.marca svg{height:1.12em;width:auto;overflow:visible;margin-bottom:-.02em}
+.marca .palabra{display:inline-block}
+.marca-chica{font-size:2rem}
+
+/* ---------- Qué hace ---------- */
+.hoja{position:relative;background:var(--papel);
+  background-image:linear-gradient(var(--linea) 1px,transparent 1px),linear-gradient(90deg,var(--linea) 1px,transparent 1px);
+  background-size:48px 48px;background-position:-1px -1px}
+.hoja::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(243,244,248,.86),rgba(243,244,248,.93));pointer-events:none}
+.contenedor{position:relative;max-width:1240px;margin:0 auto;padding:0 clamp(1.4rem,5vw,4rem)}
+.intro{padding:clamp(4.5rem,10vw,8rem) 0 3.5rem;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:end}
+.intro h1{font:700 clamp(2.4rem,5vw,4.1rem)/1.08 Poppins,sans-serif;letter-spacing:-.01em;color:var(--plano)}
+.intro p{text-align:justify;hyphens:auto;max-width:34em;color:#2E3448}
+
+.pasos{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);border-top:2px solid var(--plano);margin-bottom:clamp(4rem,9vw,7rem)}
+.paso{padding:2.4rem 3rem 2.6rem 0;display:grid;grid-template-columns:auto 1fr;column-gap:1.4rem;row-gap:.8rem;align-content:start}
+.paso:nth-child(even){padding-left:3rem;padding-right:0;border-left:1px solid var(--linea)}
+.paso:nth-child(n+3){border-top:1px solid var(--linea)}
+.paso svg{grid-row:span 2;margin-top:.35rem}
+.paso svg{width:46px;height:auto}
+.paso h2{font:700 2rem/1.1 Poppins,sans-serif;color:var(--plano)}
+.paso h2 small{display:block;font:500 1rem/1.3 "Public Sans",sans-serif;color:var(--gris);margin-top:.35rem}
+.paso p{grid-column:2;font-size:1.2rem;text-align:justify;hyphens:auto;max-width:32em}
+
+.para{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,6vw,6rem);padding-bottom:clamp(4rem,9vw,7rem);align-items:start}
+.para h2{font:700 clamp(1.9rem,3.6vw,2.8rem)/1.15 Poppins,sans-serif;color:var(--plano)}
+.para p{text-align:justify;hyphens:auto}
+.para p + p{margin-top:1rem}
+
+/* ---------- Contacto: bloque de color abajo ---------- */
+.contacto{background:var(--violeta);color:#fff}
+.contacto .contenedor{padding-top:clamp(4rem,8vw,6.5rem);padding-bottom:clamp(4rem,8vw,6.5rem);display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center}
+.contacto h2{font:700 clamp(2.2rem,4.6vw,3.6rem)/1.08 Poppins,sans-serif}
+.contacto p{margin-top:1.2rem;max-width:30em;text-align:justify;hyphens:auto;color:#F1EEFF}
+.acciones{display:grid;gap:1rem;justify-items:start}
+.btn-wa{display:inline-flex;align-items:center;gap:.8rem;background:#fff;color:var(--violeta-osc);text-decoration:none;font:600 1.3rem/1 "Public Sans",sans-serif;padding:1.15rem 1.8rem;border-radius:4px}
+.btn-wa:hover{background:var(--plano);color:#fff}
+.btn-wa svg{width:1.5rem;height:1.5rem}
+.telefono{font:600 1.5rem/1 "Public Sans",sans-serif;letter-spacing:.02em}
+
+/* ---------- Rótulo (pie) ---------- */
+.rotulo{background:var(--plano);color:#C9CCDA;font-size:1rem}
+.rotulo .contenedor{padding-top:2.4rem;padding-bottom:2.4rem}
+.rotulo dl{display:grid;grid-template-columns:auto repeat(4,1fr);border:1px solid #3A4466}
+.rotulo .rot-marca{grid-row:span 2;display:grid;place-items:center;padding:1.2rem 1.6rem;border-right:1px solid #3A4466}
+.rotulo div.celda{padding:.8rem 1rem;border-right:1px solid #3A4466}
+.rotulo div.celda:last-child{border-right:0}
+.rotulo dt{font-size:.85rem;color:#8C93AE}
+.rotulo dd{color:#F2F0FA;font-weight:500}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 900px){
+  body{font-size:1.15rem}
+  .intro,.para,.contacto .contenedor{grid-template-columns:1fr}
+  .paso{padding-right:1.6rem}
+  .paso:nth-child(even){padding-left:1.6rem}
+  .rotulo dl{grid-template-columns:1fr 1fr}
+  .rotulo .rot-marca{grid-column:span 2;grid-row:auto;border-right:0;border-bottom:1px solid #3A4466}
+  .rotulo div.celda:nth-child(odd){border-right:0}
+  .rotulo div.celda{border-bottom:1px solid #3A4466}
+}
+@media (max-width: 560px){
+  .pasos{grid-template-columns:1fr}
+  .paso,.paso:nth-child(even){padding:1.8rem 0;border-left:0}
+  .paso + .paso{border-top:1px solid var(--linea)}
+  .marca{letter-spacing:.05em}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<section class="entrada" id="entrada" aria-label="Entrada">
+  <video id="video" muted playsinline preload="auto" poster="poster.jpg" aria-hidden="true"></video>
+  <img class="cuadro-final" src="final.jpg" alt="" aria-hidden="true">
+  <div class="velo"></div>
+
+  <div class="titulo" aria-hidden="true">
+    <div class="marca" id="marcaGrande"></div>
+    <div class="credito" id="credito"><img src="jotas.svg" alt="">Creado por Leo Álvarez L.</div>
+  </div>
+
+  <button class="saltar" id="saltar" type="button">Saltar</button>
+  <a class="bajar" href="#que-hace">Ver qué hace<span class="flecha" aria-hidden="true"></span></a>
+
+  <div class="portada" id="portada" data-v="a">
+    <div class="pa">
+      <div class="pa-centro">
+        <div class="marca" id="marcaPortadaA"></div>
+        <button class="btn-entrar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>Entrar</button>
+      </div>
+      <div class="creado"><span>Creado por</span><img src="leo-lockup.svg" alt="Leonardo Álvarez, arquitecto"></div>
+    </div>
+    <div class="pb">
+      <div class="pb-papel">
+        <img src="leo-lockup-claro.svg" alt="Leonardo Álvarez, arquitecto">
+        <h1>Licitar en <span class="sc">SECOP&nbsp;II</span> sin perderse en el pliego.</h1>
+      </div>
+      <div class="pb-bloque">
+        <div class="marca" id="marcaPortadaB"></div>
+        <button class="btn-entrar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>Entrar</button>
+      </div>
+    </div>
+  </div>
+  <button class="sonar" id="sonar" type="button" aria-label="Activar sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="ondas" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><path class="x" d="M14.5 9.5l6 6M20.5 9.5l-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  <audio id="sonido" src="entrada.mp3" preload="auto"></audio>
+</section>
+
+<main class="hoja" id="que-hace">
+  <div class="contenedor">
+    <div class="intro">
+      <h1>Licitar en SECOP&nbsp;II sin perderse en el pliego.</h1>
+      <p>LiciFácil hace el trabajo pesado de una licitación: busca los procesos que te sirven, lee el pliego por ti, arma la oferta con tus documentos y está pendiente de cada plazo hasta la adjudicación. Tú decides a qué te presentas.</p>
+    </div>
+
+    <ol class="pasos">
+      <li class="paso">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><polygon points="0,8 22,8 30,0 8,0" fill="#D5D3DC"/><polygon points="22,8 30,0 30,22 22,30" fill="#9B99A2"/><rect x="0" y="8" width="22" height="22" fill="#fff" stroke="#D5D3DC"/></svg>
+        <h2>Encuentra<small>los procesos que te sirven</small></h2>
+        <p>Revisa todos los días lo que se publica en <span class="sc">SECOP</span> y te muestra solo los procesos que encajan con tu experiencia, tu departamento y tu cuantía.</p>
+      </li>
+      <li class="paso">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><polygon points="0,8 22,8 30,0 8,0" fill="#D5D3DC"/><polygon points="22,8 30,0 30,22 22,30" fill="#9B99A2"/><rect x="0" y="8" width="22" height="22" fill="#fff" stroke="#D5D3DC"/></svg>
+        <h2>Revisa<small>antes de invertir una noche</small></h2>
+        <p>Lee el pliego y los estudios previos, te dice qué piden, si cumples y si el proceso muestra señales de estar amarrado.</p>
+      </li>
+      <li class="paso">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><polygon points="0,8 22,8 30,0 8,0" fill="#D5D3DC"/><polygon points="22,8 30,0 30,22 22,30" fill="#9B99A2"/><rect x="0" y="8" width="22" height="22" fill="#fff" stroke="#D5D3DC"/></svg>
+        <h2>Arma<small>la oferta paso a paso</small></h2>
+        <p>Usa tus documentos guardados, revisa que estén vigentes y que sean auténticos, y cuadra la oferta económica contra el presupuesto oficial.</p>
+      </li>
+      <li class="paso">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><polygon points="0,8 22,8 30,0 8,0" fill="#A294FF"/><polygon points="22,8 30,0 30,22 22,30" fill="#5445AD"/><rect x="0" y="8" width="22" height="22" fill="#7C66FF"/></svg>
+        <h2>Entrega<small>y sigue pendiente</small></h2>
+        <p>Vigila los mensajes, los plazos y los informes de evaluación, y prepara la subsanación a tiempo para que no pierdas un proceso por un documento.</p>
+      </li>
+    </ol>
+
+    <div class="para">
+      <h2>Para quien sabe construir, no para quien sabe de plataformas.</h2>
+      <div>
+        <p>Muchos contratistas buenos dejaron de presentarse porque <span class="sc">SECOP</span> II se volvió un laberinto: cuestionarios, formatos, certificados que vencen y plazos de un día para subsanar.</p>
+        <p>LiciFácil nació en una oficina de arquitectura en Pereira, presentando procesos reales de obra, interventoría y consultoría. Cada regla que tiene la aprendimos ganando y perdiendo licitaciones.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="contacto" aria-labelledby="t-contacto">
+  <div class="contenedor">
+    <div>
+      <h2 id="t-contacto">Míralo funcionar con un proceso real.</h2>
+      <p>Escríbenos, cuéntanos en qué trabajas y te mostramos cómo LiciFácil lee un pliego de tu tipo de obra y arma la oferta.</p>
+    </div>
+    <div class="acciones">
+      <a class="btn-wa" href="https://wa.me/573176687419?text=Hola%20Leo%2C%20quiero%20conocer%20LiciF%C3%A1cil" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+        Escribir por WhatsApp
+      </a>
+      <span class="telefono">317 668 7419</span>
+    </div>
+  </div>
+</section>
+
+<footer class="rotulo">
+  <div class="contenedor">
+    <dl>
+      <div class="rot-marca"><div class="marca" id="marcaPie" style="font-size:1.6rem"></div></div>
+      <div class="celda"><dt>Proyecto</dt><dd>LiciFácil</dd></div>
+      <div class="celda"><dt>Autor</dt><dd>Leonardo Álvarez López, arquitecto</dd></div>
+      <div class="celda"><dt>Lugar</dt><dd>Pereira, Risaralda</dd></div>
+      <div class="celda"><dt>Año</dt><dd>2026</dd></div>
+      <div class="celda"><dt>Sitio</dt><dd>licifacil.co</dd></div>
+      <div class="celda"><dt>Contacto</dt><dd>317 668 7419</dd></div>
+      <div class="celda"><dt>Plataforma</dt><dd>SECOP II, Colombia</dd></div>
+      <div class="celda"><dt>Hoja</dt><dd>1 de 1</dd></div>
+    </dl>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // L de cuatro cubos, igual a la de la aplicación: Encuentra, Revisa, Arma (claros) y Entrega (violeta).
+  const CUBO = (x, y, claro, cls) => `<g class="cu ${cls}">` + (claro
+    ? `<polygon points="${x},${y+8} ${x+22},${y+8} ${x+30},${y} ${x+8},${y}" fill="#D5D3DC"/><polygon points="${x+22},${y+8} ${x+30},${y} ${x+30},${y+22} ${x+22},${y+30}" fill="#9B99A2"/><rect x="${x}" y="${y+8}" width="22" height="22" fill="#F2F0FA"/>`
+    : `<polygon points="${x},${y+8} ${x+22},${y+8} ${x+30},${y} ${x+8},${y}" fill="#A294FF"/><polygon points="${x+22},${y+8} ${x+30},${y} ${x+30},${y+22} ${x+22},${y+30}" fill="#5445AD"/><rect x="${x}" y="${y+8}" width="22" height="22" fill="#7C66FF"/>`) + `</g>`;
+  const L = `<svg viewBox="18 8 59 84" aria-hidden="true">${CUBO(20,60,true,"c2")}${CUBO(45,60,false,"c3")}${CUBO(20,35,true,"c1")}${CUBO(20,10,true,"c0")}</svg>`;
+  const marca = el => { el.innerHTML = L + `<span class="palabra">ICIFÁCIL</span>`; el.setAttribute("aria-label","LiciFácil"); };
+  ["marcaGrande","marcaPortadaA","marcaPortadaB","marcaPie"].forEach(id => marca(document.getElementById(id)));
+
+  const entrada = document.getElementById("entrada");
+  const video = document.getElementById("video");
+  const sonido = document.getElementById("sonido");
+  const portada = document.getElementById("portada");
+  const marcaG = document.getElementById("marcaGrande");
+  const credito = document.getElementById("credito");
+  const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  video.src = innerWidth > 900 ? "entrada-1080.mp4" : "entrada-720.mp4";
+
+  let ctx = null, mostrado = false, terminado = false;
+
+  // Remate: un acorde corto y limpio cuando aparece la palabra.
+  function remate() {
+    if (!ctx) return;
+    const t = ctx.currentTime, salida = ctx.createGain();
+    salida.gain.value = 0.22; salida.connect(ctx.destination);
+    const eco = ctx.createDelay(); eco.delayTime.value = 0.18;
+    const ecoG = ctx.createGain(); ecoG.gain.value = 0.28;
+    eco.connect(ecoG); ecoG.connect(eco); ecoG.connect(salida);
+    [523.25, 783.99, 1046.5].forEach((f, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = i === 2 ? "triangle" : "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t + i * 0.06);
+      g.gain.linearRampToValueAtTime(0.5 / (i + 1), t + i * 0.06 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 1.8);
+      o.connect(g); g.connect(salida); g.connect(eco);
+      o.start(t + i * 0.06); o.stop(t + 2);
+    });
+  }
+
+  function mostrarMarca(rapido) {
+    if (mostrado) return; mostrado = true;
+    const cubos = ["c0","c1","c2","c3"].map(c => marcaG.querySelector("." + c));
+    const palabra = marcaG.querySelector(".palabra");
+    marcaG.style.opacity = 1;
+    if (rapido || reducido) { credito.style.opacity = 1; return; }
+    cubos.forEach(c => c.style.opacity = 0);
+    palabra.style.opacity = 0;
+    cubos.forEach((c, i) => c.animate(
+      [{opacity:0, transform:"translateY(-14px)"},{opacity:1, transform:"none"}],
+      {duration:420, delay:i*140, easing:"cubic-bezier(.2,.7,.2,1)", fill:"forwards"}));
+    setTimeout(remate, 560);
+    palabra.animate([{opacity:0, letterSpacing:".3em"},{opacity:1, letterSpacing:".08em"}],
+      {duration:700, delay:560, easing:"cubic-bezier(.2,.7,.2,1)", fill:"forwards"});
+    credito.animate([{opacity:0},{opacity:1}], {duration:600, delay:1100, fill:"forwards"});
+  }
+
+  function terminar(rapido) {
+    if (terminado) return; terminado = true;
+    entrada.classList.remove("corriendo"); entrada.classList.add("terminada");
+    mostrarMarca(rapido);
+  }
+
+  const v = (new URLSearchParams(location.search).get("p") || portada.dataset.v);
+  portada.dataset.v = v;
+  function arrancar() {
+    try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+    portada.classList.add("fuera");
+    if (reducido) { terminar(true); return; }
+    entrada.classList.add("corriendo");
+    sonido.currentTime = 0;
+    sonido.play().catch(() => {});
+    video.play().catch(() => terminar(true));
+  }
+  portada.addEventListener("click", arrancar);
+
+  // Opción C: sin portada; el video arranca solo y en silencio, el parlante activa el sonido.
+  const sonar = document.getElementById("sonar");
+  if (v === "c") {
+    entrada.classList.add("modo-c");
+    if (reducido) terminar(true);
+    else { entrada.classList.add("corriendo"); video.play().catch(() => terminar(true)); }
+    sonar.addEventListener("click", () => {
+      try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+      sonar.classList.add("on"); sonar.setAttribute("aria-label","Sonido activado");
+      sonido.currentTime = video.currentTime; sonido.play().catch(() => {});
+    });
+  }
+
+  video.addEventListener("timeupdate", () => { if (video.currentTime >= 4.25) mostrarMarca(false); });
+  video.addEventListener("ended", () => terminar(false));
+  document.getElementById("saltar").addEventListener("click", () => {
+    video.pause(); sonido.pause(); terminar(true);
+  });
+})();
+</script>
+</body>
+</html>
