@@ -130,28 +130,41 @@ a{color:inherit}
 .telefono{font:600 1.5rem/1 "Public Sans",sans-serif;letter-spacing:.02em}
 
 
-/* ---------- Capítulos a pantalla completa ---------- */
-html{scroll-snap-type:y proximity}
-.entrada,.capitulo{scroll-snap-align:start}
-.capitulo{position:relative;height:100vh;height:100svh;min-height:520px;background:#0D0F1C;overflow:hidden;color:#F2F0FA}
-.capitulo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cap-rotulo{position:absolute;left:clamp(1.2rem,3vw,2.4rem);top:clamp(1rem,3vh,2rem);display:flex;align-items:center;gap:.9rem;background:rgba(13,15,28,.55);border:1px solid rgba(242,240,250,.18);border-radius:4px;padding:.6rem 1rem;backdrop-filter:blur(6px)}
-.cap-rotulo svg{width:34px;height:auto}
-.cap-rotulo b{display:block;font:700 1.3rem/1.1 Poppins,sans-serif}
-.cap-rotulo small{display:block;font-size:.95rem;color:#C9CCDA}
-.cap-texto{display:none}
-.cap-nav{position:fixed;right:clamp(.8rem,2vw,1.6rem);top:50%;transform:translateY(-50%);display:grid;gap:.8rem;z-index:20;opacity:0;pointer-events:none;transition:opacity .4s}
-.cap-nav.ver{opacity:1;pointer-events:auto}
-.cap-nav a{width:12px;height:12px;border-radius:2px;border:2px solid #F2F0FA;background:transparent;display:block}
-.cap-nav a.activo{background:#7C66FF;border-color:#7C66FF}
+/* ---------- Recorrido horizontal: 5 paneles que corren a la derecha ---------- */
+.recorrido{position:relative;height:500vh;background:#0D0F1C}
+.pegado{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.pista{display:flex;height:100%;width:500vw;will-change:transform}
+.panel{position:relative;flex:0 0 100vw;height:100%;overflow:hidden;color:#F2F0FA;background:#0D0F1C}
+.panel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tarjeta{position:absolute;left:clamp(1.2rem,4vw,4rem);bottom:clamp(2.5rem,10vh,7rem);width:min(560px,40vw);padding:2rem 2.2rem;border-radius:10px;
+  background:rgba(18,16,34,.42);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.tarjeta small{font:600 1rem/1 Poppins,sans-serif;color:#A294FF;letter-spacing:.04em}
+.tarjeta h2{font:700 clamp(1.7rem,2.6vw,2.5rem)/1.12 Poppins,sans-serif;margin:.7rem 0 1.1rem}
+.tarjeta ul{list-style:none;display:grid;gap:.7rem}
+.tarjeta li{position:relative;padding-left:1.6rem;font-size:1.15rem;line-height:1.45;color:#E6E7F0}
+.tarjeta li::before{content:"";position:absolute;left:0;top:.5em;width:.7rem;height:.7rem;background:#7C66FF;border-radius:2px}
+.tarjeta-remate{width:min(560px,40vw);display:grid;justify-items:start;gap:.9rem}
+.marca-remate{font-size:clamp(2.4rem,5vw,4.2rem)}
+.cred-remate{display:flex;align-items:center;gap:.7rem;font:500 1.15rem Poppins,sans-serif;color:#E6E7F0}
+.cred-remate img{height:2.4rem}
+.tarjeta-remate .todo{text-align:left;margin:.4rem 0 .6rem}
+.tarjeta-remate .btn-wa{justify-self:start}
+.avance{position:absolute;left:50%;bottom:1.2rem;transform:translateX(-50%);display:flex;gap:.6rem;z-index:5}
+.avance i{width:34px;height:4px;border-radius:2px;background:rgba(242,240,250,.35);transition:background .3s}
+.avance i.activo{background:#7C66FF}
+@media (max-aspect-ratio: 16/10) and (min-aspect-ratio: 1/1){.panel video{object-fit:contain}}
 @media (max-aspect-ratio: 1/1){
-  .capitulo{display:flex;flex-direction:column;justify-content:center;gap:1.4rem;padding:5.5rem 1.2rem 2rem}
-  .capitulo video{position:static;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:4px}
-  .cap-rotulo{position:static;order:-1;align-self:flex-start;background:none;border:0;padding:0;backdrop-filter:none}
-  .cap-nav{display:none}
-  .cap-rotulo b{font-size:1.8rem}
-  .cap-texto{display:block;font-size:1.1rem;line-height:1.55;color:#D6D8E4;text-align:justify;hyphens:auto}
+  .panel{display:flex;flex-direction:column;justify-content:center;gap:1rem;padding:1rem 1rem 3rem}
+  .panel video{position:static;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:6px}
+  .tarjeta{position:static;width:100%;padding:1.3rem 1.3rem}
+  .tarjeta li{font-size:1.02rem}
+  .tarjeta-remate{transform:none;width:100%}
 }
+.boton-sonido{position:fixed;left:clamp(.8rem,2vw,1.4rem);bottom:clamp(.8rem,2vw,1.4rem);z-index:30;width:3rem;height:3rem;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:rgba(18,16,34,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#F2F0FA;display:grid;place-items:center;cursor:pointer}
+.boton-sonido[hidden]{display:none}
+.boton-sonido svg{width:1.5rem;height:1.5rem}
+.boton-sonido .x{display:none}
+.boton-sonido.mudo .x{display:inline}.boton-sonido.mudo .ondas{display:none}
 /* ---------- Rótulo (pie) ---------- */
 .rotulo{background:var(--plano);color:#C9CCDA;font-size:1rem}
 .rotulo .contenedor{padding-top:2.4rem;padding-bottom:2.4rem}
@@ -229,6 +242,8 @@ html{scroll-snap-type:y proximity}
   <audio id="sonido" src="entrada.mp3" preload="auto"></audio>
 </section>
 
+<button class="boton-sonido" id="botonSonido" type="button" aria-label="Silenciar música" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="ondas" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><path class="x" d="M14.5 9.5l6 6M20.5 9.5l-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+
 <main class="hoja" id="que-hace">
   <div class="contenedor">
     <div class="intro">
@@ -239,27 +254,33 @@ html{scroll-snap-type:y proximity}
   </div>
 </main>
 
-<section class="capitulo" id="paso-encuentra" aria-label="Encuentra">
+<section class="recorrido" id="recorrido" aria-label="Qué hace LiciFácil"><div class="pegado"><div class="pista">
+<article class="panel" id="paso-encuentra">
   <video class="paso-video" muted loop playsinline preload="none" poster="paso-encuentra.jpg" data-src="paso-encuentra"></video>
-  <div class="cap-rotulo"><svg viewBox="0 0 30 30" aria-hidden="true"><polygon points="0,8 22,8 30,0 8,0" fill="#D5D3DC"/><polygon points="22,8 30,0 30,22 22,30" fill="#9B99A2"/><rect x="0" y="8" width="22" height="22" fill="#F2F0FA"/></svg><span><b>Encuentra</b><small>1 de 4 · los procesos que te sirven</small></span></div>
-  <p class="cap-texto">Revisa todos los días lo que se publica en <span class="sc">SECOP</span> y te muestra solo los procesos que encajan con tu experiencia, tu departamento y tu cuantía.</p>
-</section>
-<section class="capitulo" id="paso-revisa" aria-label="Revisa">
+  <div class="tarjeta"><small>1 de 5</small><h2>Busca por ti y te dice cuál es para ti</h2><ul><li>Revisa cada día todo lo que se publica en <span class="sc">SECOP</span>.</li><li>Te muestra solo lo que encaja con tu experiencia, tu departamento y tu cuantía.</li><li>Te avisa al celular cuando sale un proceso para ti.</li></ul></div>
+</article>
+<article class="panel" id="paso-revisa">
   <video class="paso-video" muted loop playsinline preload="none" poster="paso-revisa.jpg" data-src="paso-revisa"></video>
-  <div class="cap-rotulo"><svg viewBox="0 0 30 30" aria-hidden="true"><polygon points="0,8 22,8 30,0 8,0" fill="#D5D3DC"/><polygon points="22,8 30,0 30,22 22,30" fill="#9B99A2"/><rect x="0" y="8" width="22" height="22" fill="#F2F0FA"/></svg><span><b>Revisa</b><small>2 de 4 · antes de invertir una noche</small></span></div>
-  <p class="cap-texto">Lee el pliego y los estudios previos, te dice qué piden, si cumples y si el proceso muestra señales de estar amarrado.</p>
-</section>
-<section class="capitulo" id="paso-arma" aria-label="Arma">
+  <div class="tarjeta"><small>2 de 5</small><h2>Te dice si cumples</h2><ul><li>Lee el pliego y los estudios previos por ti.</li><li>Requisito por requisito: lo que cumples y lo que te falta.</li><li>Te advierte si el proceso parece amarrado.</li></ul></div>
+</article>
+<article class="panel" id="paso-arma">
   <video class="paso-video" muted loop playsinline preload="none" poster="paso-arma.jpg" data-src="paso-arma"></video>
-  <div class="cap-rotulo"><svg viewBox="0 0 30 30" aria-hidden="true"><polygon points="0,8 22,8 30,0 8,0" fill="#D5D3DC"/><polygon points="22,8 30,0 30,22 22,30" fill="#9B99A2"/><rect x="0" y="8" width="22" height="22" fill="#F2F0FA"/></svg><span><b>Arma</b><small>3 de 4 · la oferta paso a paso</small></span></div>
-  <p class="cap-texto">Usa tus documentos guardados, revisa que estén vigentes y que sean auténticos, y cuadra la oferta económica contra el presupuesto oficial.</p>
-</section>
-<section class="capitulo" id="paso-entrega" aria-label="Entrega">
+  <div class="tarjeta"><small>3 de 5</small><h2>Te arma la oferta y la carga en <span class="sc">SECOP&nbsp;II</span></h2><ul><li>Usa tus documentos guardados y revisa que estén vigentes y sean auténticos.</li><li>Llena los formatos y cuadra la oferta económica contra el presupuesto.</li><li>La deja cargada: el botón de presentar lo oprimes tú.</li></ul></div>
+</article>
+<article class="panel" id="paso-entrega">
   <video class="paso-video" muted loop playsinline preload="none" poster="paso-entrega.jpg" data-src="paso-entrega"></video>
-  <div class="cap-rotulo"><svg viewBox="0 0 30 30" aria-hidden="true"><polygon points="0,8 22,8 30,0 8,0" fill="#A294FF"/><polygon points="22,8 30,0 30,22 22,30" fill="#5445AD"/><rect x="0" y="8" width="22" height="22" fill="#7C66FF"/></svg><span><b>Entrega</b><small>4 de 4 · y sigue pendiente</small></span></div>
-  <p class="cap-texto">Vigila los mensajes, los plazos y los informes de evaluación, y prepara la subsanación a tiempo para que no pierdas un proceso por un documento.</p>
-</section>
-<nav class="cap-nav" aria-label="Pasos"><a href="#paso-encuentra" aria-label="Encuentra"></a><a href="#paso-revisa" aria-label="Revisa"></a><a href="#paso-arma" aria-label="Arma"></a><a href="#paso-entrega" aria-label="Entrega"></a></nav>
+  <div class="tarjeta"><small>4 de 5</small><h2>Te vigila hasta la adjudicación</h2><ul><li>Te avisa cada plazo antes de que se venza.</li><li>Lee los mensajes de la entidad y los informes de evaluación.</li><li>Prepara la subsanación a tiempo.</li></ul></div>
+</article>
+<article class="panel panel-remate" id="paso-remate">
+  <video class="paso-video" muted loop playsinline preload="none" poster="paso-remate.jpg" data-src="paso-remate"></video>
+  <div class="tarjeta tarjeta-remate"><small>5 de 5</small>
+    <div class="marca marca-remate" id="marcaRemate"></div>
+    <div class="cred-remate"><img src="jotas.svg" alt="">Creado por Leo Álvarez L.</div>
+    <ul class="todo"><li>Busca los procesos</li><li>Te dice cuál es para ti</li><li>Te dice si cumples</li><li>Te arma y te carga la oferta</li><li>Te vigila hasta la adjudicación</li></ul>
+    <a class="btn-wa" href="https://wa.me/573176687419?text=Hola%20Leo%2C%20quiero%20conocer%20LiciF%C3%A1cil" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+  </div>
+</article>
+</div><div class="avance" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></section>
 
 <main class="hoja">
   <div class="contenedor">
@@ -313,7 +334,7 @@ html{scroll-snap-type:y proximity}
     : `<polygon points="${x},${y+8} ${x+22},${y+8} ${x+30},${y} ${x+8},${y}" fill="#A294FF"/><polygon points="${x+22},${y+8} ${x+30},${y} ${x+30},${y+22} ${x+22},${y+30}" fill="#5445AD"/><rect x="${x}" y="${y+8}" width="22" height="22" fill="#7C66FF"/>`) + `</g>`;
   const L = `<svg viewBox="18 8 59 84" aria-hidden="true">${CUBO(20,60,true,"c2")}${CUBO(45,60,false,"c3")}${CUBO(20,35,true,"c1")}${CUBO(20,10,true,"c0")}</svg>`;
   const marca = el => { el.innerHTML = L + `<span class="palabra">ICIFÁCIL</span>`; el.setAttribute("aria-label","LiciFácil"); };
-  ["marcaGrande","marcaPortadaA","marcaPortadaB","marcaPie"].forEach(id => marca(document.getElementById(id)));
+  ["marcaGrande","marcaPortadaA","marcaPortadaB","marcaPie","marcaRemate"].forEach(id => marca(document.getElementById(id)));
 
   const entrada = document.getElementById("entrada");
   const video = document.getElementById("video");
@@ -364,6 +385,7 @@ html{scroll-snap-type:y proximity}
 
   function terminar(rapido) {
     if (terminado) return; terminado = true;
+    if (ctx) setTimeout(()=>arrancarMusica(), 600);
     entrada.classList.remove("corriendo"); entrada.classList.add("terminada");
     mostrarMarca(rapido);
   }
@@ -395,20 +417,35 @@ html{scroll-snap-type:y proximity}
   }
 
 
-  // Capítulos: cada video carga y corre solo cuando su página está en pantalla.
-  const vids=[...document.querySelectorAll('.paso-video')];
-  const nav=document.querySelector('.cap-nav'), puntos=[...nav.querySelectorAll('a')];
-  const tam=innerWidth>900?'-1080.mp4':'.mp4';
-  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target, i=vids.indexOf(v);
-    if(e.isIntersecting){ if(!v.src) v.src=v.dataset.src+tam; if(!reducido) v.play().catch(()=>{});
-      puntos.forEach((p,j)=>p.classList.toggle('activo',j===i)); }
-    else v.pause();
-  }),{threshold:.55});
-  vids.forEach(v=>io.observe(v));
-  const caps=document.querySelectorAll('.capitulo');
-  const io2=new IntersectionObserver(()=>{const r1=caps[0].getBoundingClientRect(), r2=caps[caps.length-1].getBoundingClientRect();
-    nav.classList.toggle('ver', r1.top<innerHeight*.5 && r2.bottom>innerHeight*.5);},{threshold:[0,.25,.5,.75,1]});
-  caps.forEach(c=>io2.observe(c)); addEventListener('scroll',()=>{const r1=caps[0].getBoundingClientRect(), r2=caps[caps.length-1].getBoundingClientRect(); nav.classList.toggle('ver', r1.top<innerHeight*.5 && r2.bottom>innerHeight*.5);},{passive:true});
+  // Música y efectos del recorrido (hechos con lemo-opuscar). Arrancan cuando la persona ya oprimió Entrar.
+  const musica=new Audio('musica_recorrido.mp3'); musica.loop=true; musica.volume=0;
+  const fxPaso=new Audio('whoosh.mp3'); fxPaso.volume=.45;
+  const fxRemate=new Audio('remate.mp3'); fxRemate.volume=.6;
+  const botonSonido=document.getElementById('botonSonido');
+  let sonidoListo=false, mudo=false;
+  function subir(a,hasta,ms){const t0=performance.now(),v0=a.volume;(function paso(t){const k=Math.min(1,(t-t0)/ms);a.volume=v0+(hasta-v0)*k;if(k<1)requestAnimationFrame(paso)})(t0);}
+  function arrancarMusica(){ if(sonidoListo||reducido) return; sonidoListo=true; botonSonido.hidden=false;
+    musica.play().then(()=>subir(musica,.32,2500)).catch(()=>{}); }
+  function efecto(a){ if(!sonidoListo||mudo) return; try{a.currentTime=0;a.play().catch(()=>{})}catch(e){} }
+  botonSonido.addEventListener('click',()=>{ mudo=!mudo; botonSonido.classList.toggle('mudo',mudo);
+    botonSonido.setAttribute('aria-label',mudo?'Activar música':'Silenciar música');
+    if(mudo) musica.pause(); else { musica.play().catch(()=>{}); subir(musica,.32,800); } });
+  // Recorrido: al bajar, la pista corre a la derecha; solo corre el video del panel que se ve.
+  const rec=document.getElementById('recorrido'), pista=rec.querySelector('.pista');
+  const vids=[...rec.querySelectorAll('.paso-video')], barras=[...rec.querySelectorAll('.avance i')];
+  const tam=innerWidth>900?'-1080.mp4':'.mp4'; let actual=-1;
+  function mover(){
+    const r=rec.getBoundingClientRect(), total=rec.offsetHeight-innerHeight;
+    const p=Math.min(1,Math.max(0,-r.top/total)), n=vids.length;
+    pista.style.transform=`translateX(${-p*(n-1)*100}vw)`;
+    const i=Math.round(p*(n-1));
+    if(i!==actual){ if(actual!==-1 && r.top<innerHeight && r.bottom>0) efecto(i===n-1?fxRemate:fxPaso); actual=i;
+      vids.forEach((v,j)=>{ if(j===i||j===i+1){ if(!v.src) v.src=v.dataset.src+tam; }
+        if(j===i && r.top<innerHeight && r.bottom>0 && !reducido) v.play().catch(()=>{}); else v.pause(); });
+      barras.forEach((b,j)=>b.classList.toggle('activo',j===i)); }
+    else if(r.bottom<=0||r.top>=innerHeight) vids.forEach(v=>v.pause());
+  }
+  addEventListener('scroll',mover,{passive:true}); addEventListener('resize',mover); mover();
   video.addEventListener("timeupdate", () => { if (video.currentTime >= 4.25) mostrarMarca(false); });
   video.addEventListener("ended", () => terminar(false));
   document.getElementById("saltar").addEventListener("click", () => {
