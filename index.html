@@ -106,6 +106,7 @@ a{color:inherit}
 .paso{padding:2.4rem 3rem 2.6rem 0;display:grid;grid-template-columns:auto 1fr;column-gap:1.4rem;row-gap:.8rem;align-content:start}
 .paso:nth-child(even){padding-left:3rem;padding-right:0;border-left:1px solid var(--linea)}
 .paso:nth-child(n+3){border-top:1px solid var(--linea)}
+.paso video{grid-column:1/-1;display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin-bottom:1.2rem;background:#0D1428;box-shadow:0 10px 30px rgba(13,20,40,.18)}
 .paso svg{grid-row:span 2;margin-top:.35rem}
 .paso svg{width:46px;height:auto}
 .paso h2{font:700 2rem/1.1 Poppins,sans-serif;color:var(--plano)}
@@ -207,21 +208,25 @@ a{color:inherit}
 
     <ol class="pasos">
       <li class="paso">
+        <video class='paso-video' muted loop playsinline preload='none' poster='paso-encuentra.jpg' data-src='paso-encuentra.mp4' aria-label='Video: encuentra'></video>
         <svg viewBox="0 0 30 30" aria-hidden="true"><polygon points="0,8 22,8 30,0 8,0" fill="#D5D3DC"/><polygon points="22,8 30,0 30,22 22,30" fill="#9B99A2"/><rect x="0" y="8" width="22" height="22" fill="#fff" stroke="#D5D3DC"/></svg>
         <h2>Encuentra<small>los procesos que te sirven</small></h2>
         <p>Revisa todos los días lo que se publica en <span class="sc">SECOP</span> y te muestra solo los procesos que encajan con tu experiencia, tu departamento y tu cuantía.</p>
       </li>
       <li class="paso">
+        <video class='paso-video' muted loop playsinline preload='none' poster='paso-revisa.jpg' data-src='paso-revisa.mp4' aria-label='Video: revisa'></video>
         <svg viewBox="0 0 30 30" aria-hidden="true"><polygon points="0,8 22,8 30,0 8,0" fill="#D5D3DC"/><polygon points="22,8 30,0 30,22 22,30" fill="#9B99A2"/><rect x="0" y="8" width="22" height="22" fill="#fff" stroke="#D5D3DC"/></svg>
         <h2>Revisa<small>antes de invertir una noche</small></h2>
         <p>Lee el pliego y los estudios previos, te dice qué piden, si cumples y si el proceso muestra señales de estar amarrado.</p>
       </li>
       <li class="paso">
+        <video class='paso-video' muted loop playsinline preload='none' poster='paso-arma.jpg' data-src='paso-arma.mp4' aria-label='Video: arma'></video>
         <svg viewBox="0 0 30 30" aria-hidden="true"><polygon points="0,8 22,8 30,0 8,0" fill="#D5D3DC"/><polygon points="22,8 30,0 30,22 22,30" fill="#9B99A2"/><rect x="0" y="8" width="22" height="22" fill="#fff" stroke="#D5D3DC"/></svg>
         <h2>Arma<small>la oferta paso a paso</small></h2>
         <p>Usa tus documentos guardados, revisa que estén vigentes y que sean auténticos, y cuadra la oferta económica contra el presupuesto oficial.</p>
       </li>
       <li class="paso">
+        <video class='paso-video' muted loop playsinline preload='none' poster='paso-entrega.jpg' data-src='paso-entrega.mp4' aria-label='Video: entrega'></video>
         <svg viewBox="0 0 30 30" aria-hidden="true"><polygon points="0,8 22,8 30,0 8,0" fill="#A294FF"/><polygon points="22,8 30,0 30,22 22,30" fill="#5445AD"/><rect x="0" y="8" width="22" height="22" fill="#7C66FF"/></svg>
         <h2>Entrega<small>y sigue pendiente</small></h2>
         <p>Vigila los mensajes, los plazos y los informes de evaluación, y prepara la subsanación a tiempo para que no pierdas un proceso por un documento.</p>
@@ -359,6 +364,13 @@ a{color:inherit}
     });
   }
 
+
+  // Videos de los pasos: cargan y corren solo cuando se ven en pantalla.
+  const vids=[...document.querySelectorAll('.paso-video')];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+    if(e.isIntersecting){ if(!v.src) v.src=v.dataset.src; if(!reducido) v.play().catch(()=>{}); } else v.pause();
+  }),{threshold:.35});
+  vids.forEach(v=>io.observe(v));
   video.addEventListener("timeupdate", () => { if (video.currentTime >= 4.25) mostrarMarca(false); });
   video.addEventListener("ended", () => terminar(false));
   document.getElementById("saltar").addEventListener("click", () => {
